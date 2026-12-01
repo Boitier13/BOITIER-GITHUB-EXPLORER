@@ -1,0 +1,10 @@
+# Système
+Thumbs.db
+.DS_Store
+*.log
+
+# Outillage futur (étapes 2+ et emballage Tauri)
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/Cargo.lock

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BOITIER GITHUB EXPLORER — rechercher, découvrir et comparer des projets GitHub utiles. Léger, sans compte, sans abonnement.">
+<title>BOITIER GITHUB EXPLORER</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="%233478F6"/><circle cx="10.5" cy="10.5" r="5.2" fill="none" stroke="white" stroke-width="2"/><path d="M14.5 14.5 L19 19" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>'>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ═══════════ Barre latérale ═══════════ -->
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.4"/><path d="M14.8 14.8 19.5 19.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">BOITIER</span>
+        <span class="brand-sub">GITHUB EXPLORER</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-label">Explorer</p>
+      <button class="nav-item is-active" data-nav="recherche">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+        Recherche
+      </button>
+      <button class="nav-item" data-nav="domaines">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        Explorer par domaine
+      </button>
+      <button class="nav-item" data-nav="decouvertes">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.4 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 17.3l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.4Z"/></svg>
+        Découvertes
+      </button>
+      <button class="nav-item" data-nav="alternatives">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 21-4-4 4-4"/></svg>
+        Alternatives
+      </button>
+
+      <p class="nav-label">Plateformes</p>
+      <button class="nav-item platform-item" data-platform="PC">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.5" width="18.4" height="12" rx="1.6"/><path d="M9 20h6M12 16.5V20"/></svg>
+        PC
+      </button>
+      <button class="nav-item platform-item" data-platform="Web">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.3 3.8 5.2 3.8 8.6s-1.3 6.3-3.8 8.6c-2.5-2.3-3.8-5.2-3.8-8.6s1.3-6.3 3.8-8.6Z"/></svg>
+        Web
+      </button>
+      <button class="nav-item platform-item" data-platform="Mobile">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2"/><path d="M11 18.6h2"/></svg>
+        Mobile
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" data-nav="parametres">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        Paramètres
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════ Zone principale ═══════════ -->
+  <main class="main" id="zone-principale">
+
+    <!-- ── Vue : Recherche ─────────────────────────── -->
+    <section class="view is-active" id="view-recherche" aria-label="Recherche de projets">
+      <header class="page-head">
+        <div class="page-head-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.8 15.8 4.8 4.8"/></svg>
+        </div>
+        <div>
+          <h1>Recherche de projets</h1>
+          <p>Explorez les dépôts GitHub qui valent le détour.</p>
+        </div>
+      </header>
+
+      <form class="searchbar" id="searchForm" role="search">
+        <svg class="searchbar-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+        <input type="text" id="searchInput" placeholder="Rechercher un logiciel, un outil, une fonctionnalité…" autocomplete="off" spellcheck="false" aria-label="Recherche de projets GitHub">
+        <button type="submit" class="btn-primary" id="btnSearch">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+          Rechercher
+        </button>
+      </form>
+
+      <div class="filters" id="filtersBar">
+        <div class="filter" data-filter="plateforme">
+          <button class="filter-btn" aria-haspopup="true" aria-expanded="false">Plateforme : <strong data-value>Toutes</strong><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="filter-panel" role="menu"></div>
+        </div>
+
+        <div class="filter" data-filter="domaine">
+          <button class="filter-btn" aria-haspopup="true" aria-expanded="false">Domaine : <strong data-value>Tous</strong><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="filter-panel filter-panel--scroll" role="menu"></div>
+        </div>
+
+        <div class="filter" data-filter="langage">
+          <button class="filter-btn" aria-haspopup="true" aria-expanded="false">Langage : <strong data-value>Tous</strong><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="filter-panel filter-panel--scroll" role="menu"></div>
+        </div>
+
+        <div class="filter" data-filter="popularite">
+          <button class="filter-btn" aria-haspopup="true" aria-expanded="false">Popularité : <strong data-value>Toutes</strong><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="filter-panel" role="menu"></div>
+        </div>
+
+        <div class="filter" data-filter="activite">
+          <button class="filter-btn" aria-haspopup="true" aria-expanded="false">Activité : <strong data-value>Toutes</strong><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="filter-panel" role="menu"></div>
+        </div>
+
+        <button class="filter-btn filter-btn--advanced" id="toggleAdvanced" aria-expanded="false" aria-controls="advancedPanel">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h12M20 17h.01"/></svg>
+          Filtres avancés
+          <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="advanced" id="advancedPanel" hidden>
+        <div class="advanced-inner">
+          <label class="field">
+            <span>Forks (minimum)</span>
+            <input type="number" id="advForksMin" min="0" step="10" placeholder="Ex. 50">
+          </label>
+          <label class="field">
+            <span>Licence</span>
+            <select id="advLicense">
+              <option value="toutes">Toutes</option>
+              <option value="MIT">MIT</option>
+              <option value="Apache-2.0">Apache-2.0</option>
+              <option value="GPL-3.0">GPL-3.0</option>
+              <option value="GPL-2.0">GPL-2.0</option>
+              <option value="inconnue">Inconnue</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Projets archivés</span>
+            <select id="advArchived">
+              <option value="tous">Afficher tous</option>
+              <option value="exclure" selected>Exclure les archivés</option>
+              <option value="seulement">Seulement les archivés</option>
+            </select>
+          </label>
+          <button class="btn-ghost" id="resetFilters" type="button">Réinitialiser tous les filtres</button>
+        </div>
+      </div>
+
+      <div class="results-head">
+        <h2>Résultats <span class="muted" id="resultCount"></span></h2>
+        <label class="sort">
+          <span class="visually-hidden">Trier les résultats</span>
+          <select id="sortSelect" aria-label="Trier les résultats">
+            <option value="pertinence" selected>Pertinence</option>
+            <option value="etoiles">Popularité (étoiles)</option>
+            <option value="activite">Activité récente</option>
+            <option value="creation">Date de création</option>
+            <option value="progression">Progression (estimation)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="skeleton-list" id="skeleton" hidden aria-hidden="true"></div>
+      <div class="results" id="results" aria-live="polite"></div>
+
+      <div class="empty-state" id="resultsEmpty" hidden>
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.8 15.8 4.8 4.8"/></svg>
+        <h3>Aucun résultat pour ces critères</h3>
+        <p>Essayez d'autres mots-clés, retirez un filtre, ou partez d'une suggestion :</p>
+        <div class="suggestions" id="emptySuggestions"></div>
+      </div>
+    </section>
+
+    <!-- ── Vue : Explorer par domaine ──────────────── -->
+    <section class="view" id="view-domaines" aria-label="Explorer par domaine">
+      <header class="page-head">
+        <div class="page-head-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        </div>
+        <div>
+          <h1>Explorer par domaine</h1>
+          <p>45 familles de projets. Choisissez-en une, puis affinez avec les filtres.</p>
+        </div>
+      </header>
+      <label class="domain-filter">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+        <input type="text" id="domainFilterInput" placeholder="Filtrer les domaines…" autocomplete="off" spellcheck="false" aria-label="Filtrer les familles de projets">
+      </label>
+      <div class="domain-grid" id="domainGrid"></div>
+    </section>
+
+    <!-- ── Vue : Découvertes ───────────────────────── -->
+    <section class="view" id="view-decouvertes" aria-label="Découvertes">
+      <header class="page-head">
+        <div class="page-head-icon page-head-icon--gold" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1c1c1c" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3.4 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 17.3l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.4Z"/></svg>
+        </div>
+        <div>
+          <h1>Découvertes</h1>
+          <p>Trouver des projets sans connaître leur nom à l'avance.</p>
+        </div>
+      </header>
+
+      <div class="segmented" role="tablist" aria-label="Type de découverte">
+        <button class="segment is-active" role="tab" aria-selected="true" data-discover="populaires">Populaires</button>
+        <button class="segment" role="tab" aria-selected="false" data-discover="prometteurs">Prometteurs</button>
+        <button class="segment" role="tab" aria-selected="false" data-discover="recents">Récemment ajoutés</button>
+      </div>
+      <p class="discover-explain" id="discoverExplain"></p>
+      <div class="results" id="discoverList"></div>
+    </section>
+
+    <!-- ── Vue : Alternatives ──────────────────────── -->
+    <section class="view" id="view-alternatives" aria-label="Alternatives aux logiciels payants">
+      <header class="page-head">
+        <div class="page-head-icon page-head-icon--teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#0f2b26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 21-4-4 4-4"/></svg>
+        </div>
+        <div>
+          <h1>Alternatives aux logiciels payants</h1>
+          <p>Un équivalent libre publié sur GitHub, sans prétendre à l'impossible.</p>
+        </div>
+      </header>
+
+      <form class="searchbar" id="altSearchForm" role="search">
+        <svg class="searchbar-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+        <input type="text" id="altSearchInput" placeholder="Ex. Adobe Acrobat Pro, WinRAR, TeamViewer…" autocomplete="off" spellcheck="false" aria-label="Logiciel commercial à remplacer">
+        <button type="submit" class="btn-primary">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.6 15.6 4.6 4.6"/></svg>
+          Trouver des alternatives
+        </button>
+      </form>
+
+      <p class="alt-hint-label">Suggestions (liste de référence) :</p>
+      <div class="alt-suggestions" id="altSuggestions"></div>
+
+      <div id="altResult" hidden>
+        <div class="alt-result-head">
+          <h2 id="altResultTitle"></h2>
+          <div class="alt-legend" aria-label="Légende des badges">
+            <span class="badge badge--complete">Alternative complète</span>
+            <span class="badge badge--partial">Alternative partielle</span>
+            <span class="badge badge--addon">Outil complémentaire</span>
+            <span class="badge badge--unknown">À vérifier</span>
+          </div>
+        </div>
+        <p class="alt-disclaimer" id="altDisclaimer"></p>
+        <div class="results" id="altResults"></div>
+      </div>
+
+      <div class="alt-empty" id="altEmpty">
+        <p>Les badges <strong>Complète / Partielle / Complémentaire</strong> proviennent d'une évaluation manuelle des fonctions essentielles des logiciels de la liste de référence — pas d'un calcul automatique. Aucune fiche ne prétend remplacer un logiciel commercial sans preuve. La liste s'enrichira progressivement.</p>
+      </div>
+    </section>
+
+    <!-- ── Vue : Paramètres ────────────────────────── -->
+    <section class="view" id="view-parametres" aria-label="Paramètres">
+      <header class="page-head">
+        <div class="page-head-icon page-head-icon--grey" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#dfe6ef" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </div>
+        <div>
+          <h1>Paramètres</h1>
+          <p>Tout est stocké localement, sur ce PC. Rien n'est envoyé ailleurs que vers GitHub.</p>
+        </div>
+      </header>
+
+      <div class="settings-grid">
+        <form class="settings-card" id="tokenForm">
+          <h3>Accès à l'API GitHub</h3>
+          <p class="settings-help">Un jeton <strong>facultatif</strong> augmente le nombre de recherches autorisées (10 → 30 par minute). Aucune autorisation n'est nécessaire : les données consultées sont publiques. Le jeton est conservé uniquement sur ce PC, dans votre navigateur, et n'est envoyé à personne d'autre qu'à <code>api.github.com</code>.</p>
+          <label class="field">
+            <span>Jeton GitHub (facultatif)</span>
+            <input type="password" id="tokenInput" placeholder="ghp_… ou github_pat_…" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="settings-actions">
+            <button type="submit" class="btn-primary">Enregistrer</button>
+            <button type="button" class="btn-ghost" id="clearToken">Effacer</button>
+          </div>
+        </form>
+
+        <form class="settings-card" id="popularityForm">
+          <h3>Seuils de popularité</h3>
+          <p class="settings-help">Ajustables à tout moment, sans toucher au code. Les limites actuelles :</p>
+          <div class="threshold-row">
+            <label class="field"><span>Peu connus en dessous de</span><input type="number" id="popLow" min="1" step="50"></label>
+            <label class="field"><span>Très populaires à partir de</span><input type="number" id="popMid" min="1" step="50"></label>
+          </div>
+          <p class="settings-help settings-help--small" id="popularitySummary"></p>
+          <div class="settings-actions">
+            <button type="submit" class="btn-primary">Appliquer</button>
+            <button type="button" class="btn-ghost" id="resetPopularity">Valeurs par défaut (500 / 5 000)</button>
+          </div>
+        </form>
+
+        <div class="settings-card">
+          <h3>Cache et données</h3>
+          <p class="settings-help">Pour respecter les limites de GitHub, les résultats sont mis en cache localement (24 h) et les fiches détaillées (7 jours). Effacer le cache force la prochaine recherche à interroger GitHub à nouveau.</p>
+          <div class="settings-actions">
+            <button class="btn-ghost" id="clearCache" type="button">Effacer le cache</button>
+          </div>
+        </div>
+
+        <div class="settings-card settings-card--about">
+          <h3>À propos</h3>
+          <p class="settings-help"><strong>BOITIER GITHUB EXPLORER v1.0</strong> — Recherche, découverte et comparaison de projets GitHub.<br>Licence MIT · Données : API officielle de GitHub · Fonctionne sans compte et hors ligne (résultats en cache).</p>
+          <p class="settings-help settings-help--small">Un projet listé ici n'est pas un gage de qualité, de sécurité ni de fiabilité : vérifiez, testez, et lisez la licence du projet avant usage. BOITIER GITHUB EXPLORER ne remplace pas votre jugement.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══════════ Pied de fenêtre : statut ═══════════ -->
+<footer class="statusbar" role="status">
+  <span class="status-item" title="L'API GitHub sera branchée à l'étape 2 — données simulées pour cette maquette.">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.56.12-3.24 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.68.24 2.93.12 3.24.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 5.92.43.38.82 1.12.82 2.26v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>
+    Source : API GitHub
+  </span>
+  <span class="status-sep" aria-hidden="true">·</span>
+  <span class="status-item">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    Données simulées — maquette
+    <button class="status-link" id="refreshMock" type="button">Actualiser</button>
+  </span>
+  <span class="status-right">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5M12 7.6h.01"/></svg>
+    BOITIER GITHUB EXPLORER v1.0
+  </span>
+</footer>
+
+<!-- ═══════════ Fiche projet (dialogue) ═══════════ -->
+<div class="modal-overlay" id="ficheOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ficheName">
+    <button class="modal-close" id="ficheClose" aria-label="Fermer la fiche">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="fiche-head">
+      <div class="tile tile--lg" id="ficheTile">—</div>
+      <div class="fiche-head-text">
+        <h2 id="ficheName">—</h2>
+        <p class="fiche-repo" id="ficheRepo">—</p>
+        <p class="fiche-state" id="ficheState"></p>
+      </div>
+    </div>
+    <p class="fiche-desc" id="ficheDesc"></p>
+    <div class="fiche-chips" id="ficheTopics"></div>
+    <dl class="fiche-grid" id="ficheGrid"></dl>
+    <div class="fiche-readme">
+      <h3>Aperçu du README <span class="muted" id="readmeState">(simulé)</span></h3>
+      <p id="ficheReadme"></p>
+    </div>
+    <div class="fiche-foot">
+      <a class="btn-primary btn-primary--link" id="ficheOpen" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M9 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+        Ouvrir sur GitHub
+      </a>
+      <p class="fiche-note">Informations issues de l'API GitHub — jamais une garantie de qualité ou de sécurité.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
