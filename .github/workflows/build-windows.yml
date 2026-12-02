@@ -1,0 +1,61 @@
+name: Construire pour Windows
+
+# Déclenchement : bouton « Run workflow » dans l'onglet Actions,
+# ou automatiquement si le prototype change.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - arena/d0216b8b-boitier-github-explorer
+    paths:
+      - 'prototypes/boitier-windows/**'
+      - '.github/workflows/build-windows.yml'
+
+jobs:
+  build:
+    name: Application Windows (Tauri)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: prototypes/boitier-windows
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo (accélère les builds suivants)
+        uses: actions/cache@v4
+        with:
+          path: |
+            prototypes/boitier-windows/src-tauri/target
+            ~/.cargo/registry
+          key: cargo-${{ runner.os }}-${{ hashFiles('prototypes/boitier-windows/src-tauri/Cargo.toml') }}
+
+      - name: Installer la CLI Tauri
+        run: npm install
+
+      - name: Construire (exécutable portable + installateur NSIS)
+        run: npx tauri build
+
+      - name: Récupérer l'exécutable portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boitier-GitHub-Explorer-portable
+          path: prototypes/boitier-windows/src-tauri/target/release/boitier-github-explorer.exe
+          if-no-files-found: error
+
+      - name: Récupérer l'installateur (setup.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boitier-GitHub-Explorer-Setup
+          path: prototypes/boitier-windows/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
