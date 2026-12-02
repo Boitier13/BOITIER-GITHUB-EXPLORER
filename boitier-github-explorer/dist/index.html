@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boitier GitHub Explorer – prototype test</title>
+<style>
+:root{--bg:#f6f7f5;--fg:#1d2321;--muted:#5d6763;--line:#d9dedb;--card:#fff;--accent:#1f6f5c;--accent-fg:#fff;--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#161a19;--fg:#e8ece9;--muted:#9aa5a0;--line:#2c3431;--card:#1d2321;--accent:#5cc4a8;--accent-fg:#102019;--warn:#e0a24a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+button{cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.filters label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.filters input[type=number]{width:90px}
+.filters input[type=text]{width:130px}
+details{margin-bottom:14px;color:var(--muted)}
+details input{width:100%;margin-top:6px}
+#diag{font-size:13px;color:var(--muted);min-height:20px;margin-bottom:10px}
+#msg{color:var(--warn);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card h2 a{color:var(--accent);text-decoration:none}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+#more{display:none;margin-top:8px}
+dialog{max-width:720px;width:92%;max-height:85vh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.4 Consolas,monospace;max-height:40vh;overflow:auto}
+.det{margin-left:8px;font-size:13px;padding:2px 8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Boitier GitHub Explorer</h1>
+  <p class="sub">Version Windows : vérifier que la recherche GitHub fonctionne bien sur ce PC.</p>
+  <p id="etat" style="color:var(--warn)">Le programme de cette page ne s'est pas lancé. Ouvrez le fichier téléchargé directement dans Edge (clic droit sur le fichier, « Ouvrir avec », Microsoft Edge), pas depuis un aperçu.</p>
+  <noscript><p style="color:var(--warn)">JavaScript est désactivé dans ce navigateur : la recherche ne peut pas fonctionner.</p></noscript>
+
+  <form id="f">
+    <input id="q" type="search" placeholder="Ex. : éditeur PDF, convertisseur vidéo, torrent…" aria-label="Recherche">
+    <button class="primary" type="submit">Rechercher</button>
+  </form>
+
+  <div class="filters">
+    <label>Langage
+      <select id="lang">
+        <option value="">Tout</option>
+        <option>C</option><option>C#</option><option>C++</option><option>CSS</option>
+        <option>Dart</option><option>Go</option><option>HTML</option><option>Java</option>
+        <option>JavaScript</option><option>Kotlin</option><option>Lua</option><option>PHP</option>
+        <option>PowerShell</option><option>Python</option><option>Ruby</option><option>Rust</option>
+        <option>Shell</option><option>Swift</option><option>TypeScript</option>
+      </select>
+    </label>
+    <label>Étoiles min. <input id="stars" type="number" min="0" value="0"></label>
+    <label>Tri
+      <select id="sort">
+        <option value="">Pertinence</option>
+        <option value="stars">Étoiles</option>
+        <option value="updated">Activité récente</option>
+      </select>
+    </label>
+    <label><input id="noarch" type="checkbox" checked> Exclure les archivés</label>
+  </div>
+
+  <div class="filters">
+    <label>Domaine <select id="dom"><option value="">Tout</option></select></label>
+    <label>Licence <select id="lic"><option value="">Tout</option><option>mit</option><option>apache-2.0</option><option>gpl-3.0</option><option>agpl-3.0</option><option>bsd-3-clause</option><option>mpl-2.0</option><option>unlicense</option></select></label>
+    <label>Mise à jour <select id="maj"><option value="">Tout</option><option value="30">moins de 1 mois</option><option value="180">moins de 6 mois</option><option value="365">moins de 1 an</option></select></label>
+    <label>Création <select id="crea"><option value="">Tout</option><option value="365">moins de 1 an</option><option value="1095">moins de 3 ans</option></select></label>
+    <label>Popularité <select id="pop"><option value="">Tout</option><option value="peu">Peu connus</option><option value="moyen">Moyennement populaires</option><option value="tres">Très populaires</option></select></label>
+    <label>Forks min. <input id="forks" type="number" min="0" value="0"></label>
+  </div>
+  <div class="filters"><span>Découvertes :</span>
+    <button type="button" data-d="pop">Populaires</button>
+    <button type="button" data-d="prom">Prometteurs (estimation)</button>
+    <button type="button" data-d="rec">Récents</button>
+  </div>
+  <form id="fa">
+    <input id="alt" type="search" placeholder="Alternatives à un logiciel payant : Photoshop, WinRAR, Acrobat, TeamViewer…" aria-label="Alternatives">
+    <button type="submit">Alternatives</button>
+  </form>
+  <div id="altinfo" class="sub" style="font-size:13px"></div>
+
+  <details>
+    <summary>E-mail facultatif pour augmenter la limite de traduction</summary>
+    <input id="mail" type="email" placeholder="Votre adresse e-mail (envoyée uniquement au service de traduction MyMemory)" autocomplete="off">
+  </details>
+
+  <details>
+    <summary>Jeton GitHub facultatif (meilleures limites)</summary>
+    <input id="token" type="password" placeholder="Collez ici un jeton personnel (facultatif). Il reste sur cet ordinateur." autocomplete="off">
+  </details>
+
+
+  <div class="filters"><button id="trad" type="button">Traduire en français</button><button id="trad2" type="button">Ouvrir dans Google Traduction</button><span class="sub" style="font-size:13px">La traduction se fait sur place (service gratuit MyMemory, qualité correcte mais pas parfaite). Vous pouvez aussi utiliser la traduction d'Edge (icône Traducteur dans la barre d'adresse).</span></div>
+
+  <div id="diag" aria-live="polite"></div>
+  <div id="msg" role="status"></div>
+  <div id="list"></div>
+  <button id="more" type="button">Résultats suivants</button>
+</main>
+
+<dialog id="dlg"><div id="dbody"></div><p><button id="fermer" type="button">Fermer</button></p></dialog>
+<script>
+// Seuils de popularité : à ajuster après les premiers essais.
+const SEUIL_MOYEN = 100, SEUIL_TRES = 5000;
+const PAR_PAGE = 20, CACHE_MIN = 10;
+
+const $ = id => document.getElementById(id);
+function ouvrirExterne(url) {
+  if (window.__TAURI__ && window.__TAURI__.opener) window.__TAURI__.opener.openUrl(url);
+  else window.open(url, "_blank", "noopener");
+}
+document.addEventListener("click", function (e) {
+  const a = e.target.closest ? e.target.closest("a[target=_blank]") : null;
+  if (a && window.__TAURI__ && window.__TAURI__.opener) { e.preventDefault(); ouvrirExterne(a.href); }
+});
+$("etat").style.display = "none";
+window.onerror = function (message) {
+  const m = document.getElementById("msg");
+  if (m) m.textContent = "Erreur inattendue dans la page : " + message;
+};
+window.addEventListener("unhandledrejection", function (ev) {
+  const m = document.getElementById("msg");
+  if (m) m.textContent = "Erreur inattendue : " + (ev.reason && ev.reason.message ? ev.reason.message : ev.reason);
+});
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let page = 1, seen = new Map(), lastQuery = "";
+let forcer = null, altCourante = null;
+const depots = new Map();
+
+try { $("token").value = localStorage.getItem("bge_token") || ""; } catch (e) {}
+$("token").addEventListener("change", () => {
+  try { localStorage.setItem("bge_token", $("token").value.trim()); } catch (e) {}
+});
+
+
+function popularite(n) {
+  return n >= SEUIL_TRES ? "très populaire" : n >= SEUIL_MOYEN ? "moyennement populaire" : "peu connu";
+}
+function licence(l) {
+  if (!l || !l.spdx_id || l.spdx_id === "NOASSERTION") return "licence inconnue";
+  return l.spdx_id;
+}
+function dateFr(iso) {
+  return new Date(iso).toLocaleDateString("fr-FR", { year: "numeric", month: "short", day: "numeric" });
+}
+// Petit dictionnaire français -> anglais (sans accents). À enrichir au fil des essais.
+const EXPRESSIONS = { "mot de passe": "password", "mots de passe": "password manager", "gestionnaire de mots de passe": "password manager", "reseau social": "social network", "lecteur video": "video player", "lecteur de musique": "music player" };
+const MOTS = {
+  video: "video", videos: "video", telechargement: "download", telecharger: "download", telechargeur: "downloader",
+  musique: "music", audio: "audio", image: "image", images: "image", photo: "photo", photos: "photo",
+  editeur: "editor", convertisseur: "converter", conversion: "converter", lecteur: "player", gestionnaire: "manager",
+  compression: "compression", compresser: "compress", archive: "archive", archives: "archive", logiciel: "software",
+  outil: "tool", outils: "tool", jeu: "game", jeux: "game", navigateur: "browser", securite: "security",
+  reseau: "network", sauvegarde: "backup", traduction: "translation", traducteur: "translator", calculatrice: "calculator",
+  ecran: "screen", enregistreur: "recorder", capture: "capture", bureautique: "office", tableur: "spreadsheet",
+  texte: "text", pilote: "driver", pilotes: "driver", nettoyage: "cleaner", nettoyeur: "cleaner",
+  chiffrement: "encryption", "sous-titres": "subtitles", livre: "book", livres: "book", ebook: "ebook",
+  recherche: "search", fichier: "file", fichiers: "file", cloud: "cloud", dessin: "drawing", montage: "editing",
+  bureau: "desktop", telephone: "phone", mobile: "mobile", alternative: "alternative"
+};
+const MOTS_VIDES = ["de","du","des","le","la","les","un","une","pour","et","en","d","l","a","au","aux","sur","avec"];
+function sansAccents(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function traduire(texte) {
+  let t = sansAccents(texte);
+  Object.keys(EXPRESSIONS).sort((a, b) => b.length - a.length).forEach(function (k) {
+    t = t.split(k).join(EXPRESSIONS[k]);
+  });
+  const mots = t.split(/\s+/).filter(Boolean).filter(function (m) { return MOTS_VIDES.indexOf(m) === -1; });
+  return mots.map(function (m) { return MOTS[m] || m; }).join(" ");
+}
+
+function construireRequete() {
+  let q = forcer !== null ? forcer : (traduire($("q").value.trim()) || $("q").value.trim());
+  if (forcer === null && $("dom").value) q += " " + DOMAINES[$("dom").value];
+  const lang = $("lang").value;
+  const stars = parseInt($("stars").value, 10) || 0;
+  if (lang) q += ` language:"${lang}"`;
+  const pop = $("pop").value; let lo = stars, hi = 0;
+  if (pop === "peu") hi = SEUIL_MOYEN - 1;
+  else if (pop === "moyen") { lo = Math.max(lo, SEUIL_MOYEN); hi = SEUIL_TRES - 1; }
+  else if (pop === "tres") lo = Math.max(lo, SEUIL_TRES);
+  if (hi) q += ` stars:${lo}..${hi}`; else if (lo > 0) q += ` stars:>=${lo}`;
+  if ($("lic").value) q += ` license:${$("lic").value}`;
+  if ($("maj").value) q += ` pushed:>${ilYa($("maj").value)}`;
+  if ($("crea").value) q += ` created:>${ilYa($("crea").value)}`;
+  const fk = parseInt($("forks").value, 10) || 0;
+  if (fk > 0) q += ` forks:>=${fk}`;
+  if ($("noarch").checked) q += " archived:false";
+  return q;
+}
+function cleCache(url) { return "bge_c_" + url; }
+function lireCache(url) {
+  try {
+    const raw = sessionStorage.getItem(cleCache(url));
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return Date.now() - o.t < CACHE_MIN * 60000 ? o : null;
+  } catch (e) { return null; }
+}
+function ecrireCache(url, data, rate) {
+  try { sessionStorage.setItem(cleCache(url), JSON.stringify({ t: Date.now(), data, rate })); } catch (e) {}
+}
+
+async function chercher(suite) {
+  $("msg").textContent = "";
+  if (!suite) { page = 1; seen = new Map(); $("list").innerHTML = ""; lastQuery = construireRequete(); }
+  $("diag").textContent = "Recherche en cours… Requête envoyée à GitHub : " + lastQuery;
+  const sort = $("sort").value;
+  let url = `https://api.github.com/search/repositories?q=${encodeURIComponent(lastQuery)}&per_page=${PAR_PAGE}&page=${page}`;
+  if (sort) url += `&sort=${sort}&order=desc`;
+
+  const enCache = lireCache(url);
+  if (enCache) {
+    $("diag").textContent = "Résultat issu du cache local (aucune requête GitHub utilisée) · requête : " + lastQuery;
+    afficher(enCache.data);
+    return;
+  }
+
+  const headers = { "Accept": "application/vnd.github+json" };
+  const token = $("token").value.trim();
+  if (token) headers["Authorization"] = "Bearer " + token;
+
+  const debut = performance.now();
+  let rep;
+  try { rep = await fetch(url, { headers }); }
+  catch (e) { $("msg").textContent = "Connexion impossible à GitHub (" + (e && e.message ? e.message : "erreur réseau") + "). Vérifiez Internet, le pare-feu ou l'antivirus, puis relancez la recherche."; return; }
+  const ms = Math.round(performance.now() - debut);
+
+  const reste = rep.headers.get("x-ratelimit-remaining"), max = rep.headers.get("x-ratelimit-limit");
+  const reset = rep.headers.get("x-ratelimit-reset");
+  $("diag").textContent = `Réponse en ${ms} ms · recherches restantes : ${reste || "?"} sur ${max || "?"}` + (token ? " (avec jeton)" : " (sans jeton)") + " · requête envoyée : " + lastQuery;
+
+  if (rep.status === 403 || rep.status === 429) {
+    let attente = "";
+    if (reset) attente = ` Réessayez vers ${new Date(reset * 1000).toLocaleTimeString("fr-FR")}.`;
+    $("msg").textContent = "Limite GitHub atteinte." + attente;
+    return;
+  }
+  if (rep.status === 422) { $("msg").textContent = "GitHub n'a pas compris cette recherche. Essayez avec d'autres mots."; return; }
+  if (!rep.ok) { $("msg").textContent = `Erreur GitHub (code ${rep.status}). Relancez la recherche.`; return; }
+
+  const data = await rep.json();
+  ecrireCache(url, data, null);
+  afficher(data);
+}
+
+function afficher(data) {
+  const items = data.items || [];
+  if (page === 1 && items.length === 0) { $("list").innerHTML = ""; $("msg").textContent = "Aucun projet trouvé. Essayez moins de filtres ou d'autres mots."; $("more").style.display = "none"; return; }
+  let html = "";
+  for (const r of items) {
+    if (seen.has(r.id)) continue;      // pas de doublons
+    seen.set(r.id, true);
+    depots.set(r.id, r);
+    html += `<article class="card">
+      <h2><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">${esc(r.full_name)}</a><button class="det" data-id="${r.id}" type="button">Détails</button></h2>
+      <p class="desc" lang="en">${esc(r.description || "Pas de description.")}</p>
+      <div class="meta">
+        <span>${esc(r.language || "langage inconnu")}</span>
+        <span>★ ${r.stargazers_count.toLocaleString("fr-FR")}</span>
+        <span>${r.forks_count.toLocaleString("fr-FR")} forks</span>
+        <span>${popularite(r.stargazers_count)}</span>
+        <span>${activite(r)}</span>
+        <span>${plateformes(r)}</span>
+        <span>mis à jour le ${dateFr(r.pushed_at)}</span>
+        <span>créé le ${dateFr(r.created_at)}</span>
+        <span>${esc(licence(r.license))}</span>
+        ${r.archived ? '<span class="tag">archivé</span>' : ""}${badgeAlt(r)}
+      </div>
+    </article>`;
+  }
+  $("list").insertAdjacentHTML("beforeend", html);
+  const total = data.total_count || 0;
+  $("more").style.display = (page * PAR_PAGE < Math.min(total, 1000)) ? "inline-block" : "none";
+}
+
+const DOMAINES = {
+  "Intelligence artificielle": 'ai', "Vidéo": 'video', "Audio et musique": 'music', "Image et photo": 'image editor',
+  "Documents et PDF": 'pdf', "Fichiers et sauvegarde": 'backup', "Téléchargement": 'downloader', "Sécurité": 'security',
+  "Système": 'system utility', "Réseau": 'network', "Jeux": 'game', "Développement": 'code editor',
+  "Données": 'data analysis', "Éducation": 'education', "Langues": 'translation', "Maison connectée": 'home automation'
+};
+Object.keys(DOMAINES).forEach(function (k) { $("dom").add(new Option(k, k)); });
+
+const AC = "alternative complète (suggéré)", AP = "alternative partielle (suggéré)", OC = "outil complémentaire (suggéré)";
+// Liste de départ : niveaux proposés, à valider ensemble. Les noms sont ceux des dépôts GitHub.
+const ALTS = [
+  { re: /photoshop/, kw: 'image editor', rep: { gimp: AP, krita: AP, darktable: OC } },
+  { re: /acrobat|foxit|pdf|reader/, kw: 'pdf editor', rep: { "stirling-pdf": AP, pdfsam: OC } },
+  { re: /winrar|winzip|archive/, kw: 'archiver', rep: { "7zip": AC, peazip: AC } },
+  { re: /premiere|davinci|vegas|video editor/, kw: 'video editor', rep: { shotcut: AP, kdenlive: AP, "openshot-qt": AP, olive: AP } },
+  { re: /idm|internet download|download manager/, kw: 'download manager', rep: { "ab-download-manager": AP, motrix: AP, aria2: OC, "yt-dlp": OC } },
+  { re: /teamviewer|anydesk|remote desktop/, kw: 'remote desktop', rep: { rustdesk: AP, meshcentral: AP } },
+  { re: /acronis|backup|easeus/, kw: 'backup', rep: { restic: OC, kopia: AP, duplicati: AP } }
+];
+function trouverAlt(nom) { const n = sansAccents(nom); for (let i = 0; i < ALTS.length; i++) if (ALTS[i].re.test(n)) return ALTS[i]; return null; }
+function badgeAlt(r) {
+  if (!altCourante) return "";
+  const lv = altCourante.rep[r.name.toLowerCase()];
+  return '<span class="tag">' + (lv || "non vérifié") + "</span>";
+}
+function ilYa(j) { return new Date(Date.now() - j * 864e5).toISOString().slice(0, 10); }
+function activite(r) {
+  const j = (Date.now() - new Date(r.pushed_at)) / 864e5;
+  return j <= 90 ? "actif" : j <= 365 ? "peu actif" : "inactif (plus d'un an)";
+}
+function plateformes(r) {
+  const t = ((r.topics || []).join(" ") + " " + (r.description || "")).toLowerCase(), p = [];
+  if (/\b(android|ios|iphone|flutter|react-native|mobile)\b/.test(t)) p.push("Mobile");
+  if (/\b(web|webapp|website|browser|chrome-extension|firefox-addon|saas)\b/.test(t)) p.push("Web");
+  if (/\b(windows|linux|macos|desktop|electron|cli|qt|gtk|wpf|tauri)\b/.test(t)) p.push("PC");
+  return p.length ? p.join(", ") + " (probable)" : "plateforme inconnue";
+}
+
+async function ouvrirFiche(id) {
+  const r = depots.get(id); if (!r) return;
+  const h = { "Accept": "application/vnd.github+json" }, t = $("token").value.trim();
+  if (t) h["Authorization"] = "Bearer " + t;
+  const topics = (r.topics || []).map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join(" ");
+  $("dbody").innerHTML = "<h2>" + esc(r.full_name) + "</h2><p>" + esc(r.description || "Pas de description.") + "</p><p>" + topics +
+    '</p><p><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer">Ouvrir sur GitHub</a></p>' +
+    '<div id="rel">Recherche de la dernière version…</div><h3>README</h3><pre id="rd">Chargement…</pre>';
+  $("dlg").showModal();
+  try {
+    const a = await fetch("https://api.github.com/repos/" + r.full_name + "/releases/latest", { headers: h });
+    if (a.ok) {
+      const j = await a.json();
+      const li = (j.assets || []).map(function (x) {
+        return '<li><a href="' + esc(x.browser_download_url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.name) + "</a> (" +
+          (Math.round(x.size / 104857.6) / 10) + " Mo)" + (/\.(exe|msi)$/i.test(x.name) ? " : installateur Windows" : "") + "</li>";
+      }).join("");
+      $("rel").innerHTML = "<h3>Dernière version : " + esc(j.tag_name) + "</h3>" + (li ? "<ul>" + li + "</ul>" : "<p>Aucun fichier joint à cette version.</p>");
+    } else $("rel").innerHTML = "<p>Aucune version publiée : le projet s'installe peut-être autrement (voir le README).</p>";
+  } catch (e) { $("rel").textContent = "Version indisponible pour le moment."; }
+  try {
+    const b = await fetch("https://api.github.com/repos/" + r.full_name + "/readme", { headers: Object.assign({}, h, { "Accept": "application/vnd.github.raw+json" }) });
+    $("rd").textContent = b.ok ? (await b.text()).slice(0, 8000) : "Pas de README disponible.";
+  } catch (e) { $("rd").textContent = "README indisponible pour le moment."; }
+}
+$("list").addEventListener("click", function (e) {
+  const b = e.target.closest ? e.target.closest(".det") : null;
+  if (b) ouvrirFiche(Number(b.getAttribute("data-id")));
+});
+let trCache = {};
+try { trCache = JSON.parse(localStorage.getItem("bge_tr") || "{}"); } catch (e) {}
+try { $("mail").value = localStorage.getItem("bge_mail") || ""; } catch (e) {}
+$("mail").addEventListener("change", function () { try { localStorage.setItem("bge_mail", $("mail").value.trim()); } catch (e) {} });
+function sauverTr() {
+  try {
+    const k = Object.keys(trCache);
+    if (k.length > 1000) k.slice(0, k.length - 1000).forEach(function (c) { delete trCache[c]; });
+    localStorage.setItem("bge_tr", JSON.stringify(trCache));
+  } catch (e) {}
+}
+async function traduireTexte(t) {
+  if (trCache[t]) return trCache[t];
+  let u = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(t.slice(0, 400)) + "&langpair=en|fr";
+  const m = $("mail").value.trim(); if (m) u += "&de=" + encodeURIComponent(m);
+  const r = await fetch(u), j = await r.json();
+  const x = j && j.responseData ? String(j.responseData.translatedText || "") : "";
+  if (/MYMEMORY WARNING/i.test(x)) throw new Error("limite");
+  if (!r.ok || Number(j.responseStatus) !== 200 || !x || /PLEASE SELECT|INVALID/i.test(x)) throw new Error("refus");
+  trCache[t] = x; return x;
+}
+$("trad").addEventListener("click", async function () {
+  const noeuds = Array.prototype.slice.call(document.querySelectorAll("#list .desc:not([data-tr])"));
+  if (!noeuds.length) { $("msg").textContent = "Faites d'abord une recherche (ou tout est déjà traduit)."; return; }
+  for (let i = 0; i < noeuds.length; i++) {
+    const n = noeuds[i], t = n.textContent;
+    if (!t || t === "Pas de description.") continue;
+    $("msg").textContent = "Traduction " + (i + 1) + " sur " + noeuds.length + "…";
+    try {
+      const x = await traduireTexte(t);
+      n.title = "Texte original : " + t; n.textContent = x; n.setAttribute("lang", "fr"); n.setAttribute("data-tr", "1");
+    } catch (e) {
+      sauverTr();
+      $("msg").textContent = e.message === "limite" ? "Limite quotidienne du service gratuit atteinte. Ajoutez une adresse e-mail dans les réglages (50 000 caractères par jour) ou réessayez demain." : "Le service de traduction a refusé la demande ou ne répond pas.";
+      return;
+    }
+  }
+  sauverTr(); $("msg").textContent = "";
+});
+$("trad2").addEventListener("click", function () {
+  const d = Array.prototype.map.call(document.querySelectorAll("#list .desc"), function (n, i) { return (i + 1) + ". " + n.textContent; });
+  if (!d.length) { $("msg").textContent = "Faites d'abord une recherche, puis cliquez sur Traduire."; return; }
+  ouvrirExterne("https://translate.google.com/?sl=auto&tl=fr&op=translate&text=" + encodeURIComponent(d.join("\n").slice(0, 4000)));
+});
+$("fermer").addEventListener("click", function () { $("dlg").close(); });
+
+const DECOUV = {
+  pop: function () { return "stars:>5000"; },
+  prom: function () { return "created:>" + ilYa(365) + " stars:>=50 pushed:>" + ilYa(30); },
+  rec: function () { return "created:>" + ilYa(30) + " stars:>=5"; }
+};
+Array.prototype.forEach.call(document.querySelectorAll("[data-d]"), function (b) {
+  b.addEventListener("click", function () {
+    forcer = DECOUV[b.getAttribute("data-d")](); altCourante = null; $("altinfo").textContent = "";
+    $("sort").value = "stars"; chercher(false);
+  });
+});
+$("fa").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const nom = $("alt").value.trim(); if (!nom) return;
+  const a = trouverAlt(nom);
+  if (a) {
+    altCourante = a; forcer = a.kw;
+    $("altinfo").textContent = "Projets connus pour « " + nom + " » (niveaux suggérés, à valider) : " + Object.keys(a.rep).join(", ") + ". Les résultats ci-dessous restent à vérifier.";
+  } else {
+    altCourante = { rep: {} }; forcer = '"' + (traduire(nom) || nom) + '" alternative';
+    $("altinfo").textContent = "« " + nom + " » n'est pas dans la liste de référence : résultats non vérifiés.";
+  }
+  $("sort").value = ""; chercher(false);
+});
+$("f").addEventListener("submit", e => { e.preventDefault(); forcer = null; altCourante = null; $("altinfo").textContent = ""; chercher(false); });
+$("more").addEventListener("click", () => { page += 1; chercher(true); });
+</script>
+</body>
+</html>

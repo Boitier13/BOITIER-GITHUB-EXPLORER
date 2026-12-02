@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Boitier GitHub Explorer",
+  "version": "0.1.0",
+  "identifier": "com.boitier13.githubexplorer",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "title": "Boitier GitHub Explorer", "width": 1000, "height": 760, "minWidth": 600, "minHeight": 500 }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": { "active": true, "targets": ["nsis"], "icon": ["icons/icon.ico"] }
+}
